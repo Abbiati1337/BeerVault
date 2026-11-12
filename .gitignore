@@ -1,0 +1,18 @@
+# Ambiente virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Banco de dados local (dados pessoais; é recriado automaticamente)
+data/*.db
+
+# Segredos (futuro: chaves de API nunca vão pro repositório)
+.env
+.streamlit/secrets.toml
+
+# Editor e sistema
+.vscode/
+Thumbs.db
