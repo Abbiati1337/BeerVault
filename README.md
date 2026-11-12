@@ -30,7 +30,7 @@ Python  · Streamlit · SQLite · pytest
 Pré-requisito: Python (desenvolvido e testado com a versão 3.14) e Git.
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
+git clone <https://github.com/Abbiati1337/BeerVault.git>
 cd BeerVault
 
 python -m venv .venv
