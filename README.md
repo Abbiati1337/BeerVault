@@ -1,5 +1,8 @@
 # 🍺 BeerVault
 
+![Testes](https://github.com/Abbiati1337/BeerVault/actions/workflows/tests.yml/badge.svg)
+
+
 Gerenciador de coleção de cervejas artesanais: registre cada cerveja que você provou, anote suas impressões e consulte tudo numa coleção visual.
 
 > Projeto de estudo e portfólio em Python, aplicado a um hobby: cerveja artesanal.
