@@ -64,7 +64,7 @@ def classificar_familia_estilo(estilo: str) -> str:
     for familia, palavras_chave in FAMILIAS_DE_ESTILO.items():
         for palavra in palavras_chave:
             padrao = r"\b" + re.escape(palavra)
-            if re.search(padrao, estilo_normalizado):
+            if palavra in estilo_normalizado:
                 return familia
 
     return "Outros"
