@@ -30,9 +30,9 @@ def validar_cadastro(cerveja: Cerveja) -> list[str]:
 
 def validar_edicao(cerveja: Cerveja) -> list[str]:
     """
-    Valida os campos obrigatórios ao editar uma cerveja existenta.
+    Valida os campos obrigatórios ao editar uma cerveja existente.
     Hoje usa a mesma regra do cadastro, mas existe como função
-    própria para emitir regras diferentes no futuro.
+    própria para permitir regras diferentes no futuro.
     (ex: campos adicionais obrigatórios só na edição)
     """
 
@@ -45,12 +45,55 @@ def validar_edicao(cerveja: Cerveja) -> list[str]:
 # ============================
 
 FAMILIAS_DE_ESTILO: dict[str, list[str]] = {
-    "IPA" : ["ipa", "pale ale", "apa", "dipa", "neipa"],
-    "Lager" : ["lager", "pilsen", "pils", "pilsner", "helles"],
-    "Escura" : ["stout", "porter", "bock", "doppelbock"],
-    "Trigo/Belga" : ["witbier", "weiss", "belgian", "belga", "trigo", "dubbel", "tripel", "quadrupel"],
-    "Acida" : ["sour", "gose", "fruited", "frutada", "lambic"],
+    "IPA": ["ipa", "pale ale", "apa", "dipa", "neipa"],
+    "Lager": ["lager", "pilsen", "pils", "pilsner", "helles"],
+    "Escura": ["stout", "porter", "bock", "doppelbock"],
+    "Trigo/Belga": ["witbier", "weiss", "belgian", "belga", "trigo", "dubbel", "tripel", "quadrupel"],
+    "Acida": ["sour", "gose", "fruited", "frutada", "lambic"],
 }
+
+FAMILIA_POR_ESTILO: dict[str, str] = {
+    # IPA
+    "American IPA": "IPA",    
+    "New England IPA (NEIPA)": "IPA",
+    "Double IPA (DIPA)": "IPA",
+    "Session IPA": "IPA",
+    "English IPA": "IPA",
+    "American Pale Ale (APA)": "IPA",
+    # Lager
+    "Pilsen (Pilsner)": "Lager",
+    "American Lager": "Lager",
+    "Munich Helles": "Lager",
+    "Vienna Lager": "Lager",
+    # Escuras
+    "Stout": "Escura",
+    "Imperial Stout": "Escura",
+    "Milk Stout": "Escura",
+    "Porter": "Escura",
+    "Baltic Porter": "Escura",
+    "Bock": "Escura",
+    "Doppelbock": "Escura",
+    # Trigo e belgas
+    "Witbier": "Trigo/Belga",
+    "Weissbier (Hefeweizen)": "Trigo/Belga",
+    "Belgian Blond Ale": "Trigo/Belga",
+    "Belgian Dubbel": "Trigo/Belga",
+    "Belgian Tripel": "Trigo/Belga",
+    "Belgian Quadrupel": "Trigo/Belga",
+    "Belgian Golden Strong Ale": "Trigo/Belga",
+    # Ácidas
+    "Sour Ale": "Acida",
+    "Gose": "Acida",
+    "Lambic": "Acida",
+    # Outros
+    "Blonde Ale": "Outros",
+    "Amber Ale": "Outros",
+    "Brown Ale": "Outros",
+    "Saison": "Outros",
+    "Barleywine": "Outros",
+}
+
+ESTILOS_CONHECIDOS: list[str] = list(FAMILIA_POR_ESTILO)
 
 def classificar_familia_estilo(estilo: str) -> str:
     """
