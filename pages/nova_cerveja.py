@@ -69,8 +69,20 @@ with st.container(border=True):
         with coluna_nome_cervejaria:
             nome_cervejaria = st.text_input("Nome da cervejaria*", key="nome_cervejaria")
 
-        estilo = st.text_input("Qual o estilo desta cerveja?*", key="estilo", width=300)
+        opcoes_estilo, indice_estilo = cerveja_service.preparar_opcoes_estilo()
         
+        estilo = st.selectbox(
+            "Qual o estilo desta cerveja?*",
+            options=opcoes_estilo,
+            index=indice_estilo,
+            placeholder="Escolha ou digite um estilo",
+            accept_new_options=True,
+            key="estilo",
+            width=300,
+        )
+
+        st.caption("Não achou o estilo? Digite o nome e aperte Enter para confirmar.")
+                
         coluna_teor_alcoolico, coluna_pais = st.columns([1, 1])
 
         with coluna_teor_alcoolico:
@@ -110,7 +122,7 @@ with st.container(border=True):
                 id_cerveja=None,
                 nome=nome_cerveja,
                 cervejaria=nome_cervejaria,
-                estilo=estilo,
+                estilo=(estilo or "").strip(),
                 pais=pais,
                 teor_alcoolico=teor_alcoolico,
                 ibu=ibu,
