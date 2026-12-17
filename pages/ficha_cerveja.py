@@ -103,11 +103,18 @@ if st.session_state.get("modo_edicao", False):
 
         coluna_estilo_editado, coluna_pais_editado = st.columns(2)
 
+        opcoes_estilo, indice_estilo = cerveja_service.preparar_opcoes_estilo(cerveja.estilo)
+
         with coluna_estilo_editado:
-            estilo_editado = st.text_input(
-            "Estilo",
-            value=cerveja.estilo
+            estilo_editado = st.selectbox(
+                "Estilo",
+                options=opcoes_estilo,
+                index=indice_estilo,
+                placeholder="Escolhe ou digite um estilo",
+                accept_new_options=True,
             )
+
+        st.caption("Não achou o estilo? Digite o nome e aperte Enter para confirmar.")
 
         with coluna_pais_editado:    
             pais_editado = st.text_input(
@@ -178,7 +185,7 @@ if st.session_state.get("modo_edicao", False):
                 id_cerveja=cerveja.id,
                 nome=nome_editado or "",
                 cervejaria=cervejaria_editada or "",
-                estilo=estilo_editado or "",
+                estilo=(estilo_editado or "").strip(),
                 pais=pais_editado,
                 teor_alcoolico=teor_alcoolico_editado,
                 ibu=ibu_editado,

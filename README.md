@@ -15,6 +15,7 @@ Gerenciador de coleção de cervejas artesanais: registre cada cerveja que você
 - Busca sem distinção de acentos ou maiúsculas, com filtros por estilo e país
 - Ficha detalhada com edição e exclusão (com confirmação)
 - Nota opcional de 0 a 10
+- Seletor de estilos com lista de estilos conhecidos, aceitando também estilos novos digitados
 
 
 ## Telas
@@ -26,14 +27,14 @@ Gerenciador de coleção de cervejas artesanais: registre cada cerveja que você
 
 ## Tecnologias
 
-Python  · Streamlit · SQLite · pytest
+Python · Streamlit · SQLite · pytest
 
 ## Como executar
 
-Pré-requisito: Python (desenvolvido e testado com a versão 3.14) e Git.
+Pré-requisitos: Python (desenvolvido e testado com a versão 3.14) e Git.
 
 ```bash
-git clone <https://github.com/Abbiati1337/BeerVault.git>
+git clone https://github.com/Abbiati1337/BeerVault.git
 cd BeerVault
 
 python -m venv .venv
@@ -46,6 +47,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 streamlit run main.py
 ```
+
+> No Windows, se o PowerShell bloquear a ativação do ambiente (erro dizendo que a execução de scripts foi desabilitada), execute uma vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e tente de novo.
 
 O banco de dados é criado automaticamente na primeira execução.
 
@@ -73,7 +76,8 @@ A interface não contém regra de negócio nem SQL: as páginas chamam os servi�
 
 ## Decisões técnicas
 
-- **Classificação de estilo por palavra-chave, no início da palavra.** O estilo é texto livre, então a família do card é inferida por palavras-chave. A busca exige que a palavra comece no início de uma palavra, para que "Japanese Lager" não seja confundida com IPA (por causa do "apa" dentro de "japanese"). O custo: palavras compostas, como "Doppelbock", precisam estar na lista. Um estilo não reconhecido cai em "Outros" (card neutro) em vez de receber uma classificação errada.
+- **Classificação de estilo por palavra-chave, no início da palavra.** Estilos fora da lista oficial podem ser digitados livremente, então a família do card é inferida por palavras-chave. A busca exige que a palavra comece no início de uma palavra, para que "Japanese Lager" não seja confundida com IPA (por causa do "apa" dentro de "japanese"). O custo: palavras compostas, como "Doppelbock", precisam estar entre as palavras-chave. Um estilo não reconhecido cai em "Outros" (card neutro) em vez de receber uma classificação errada.
+- **Tabela de estilos com a família declarada e um teste de consistência** que garante que ela e a classificação por palavras-chave concordam.
 - **Nota opcional guardada como `NULL`, não como `0`.** Evita que uma cerveja sem avaliação distorça médias e rankings futuros.
 - **Validação única para cadastro e edição**, com uma função própria para cada fluxo (`validar_edicao` hoje reaproveita `validar_cadastro`), deixando espaço para regras diferentes no futuro sem duplicar código.
 - **Cor forte só onde há significado:** cards e ações. Fundo e campos de formulário ficam neutros.
@@ -81,7 +85,7 @@ A interface não contém regra de negócio nem SQL: as páginas chamam os servi�
 
 ## Limitações conhecidas
 
-- O estilo é texto livre; uma lista de estilos conhecidos evitaria variações de digitação.
+- Um estilo digitado fora da lista é salvo exatamente como foi digitado, então variações (como "ipa" e "American IPA") ainda podem coexistir.
 - Aplicação local, de um único usuário, sem autenticação.
 
 ## Próximos passos
@@ -91,3 +95,4 @@ A interface não contém regra de negócio nem SQL: as páginas chamam os servi�
 - Roteiro de degustação com harmonização
 - Preenchimento automático de dados da cerveja
 - Versão mobile
+- Apelidos de estilo, para normalizar o que for digitado
