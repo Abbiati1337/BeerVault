@@ -95,6 +95,31 @@ FAMILIA_POR_ESTILO: dict[str, str] = {
 
 ESTILOS_CONHECIDOS: list[str] = list(FAMILIA_POR_ESTILO)
 
+
+def preparar_opcoes_estilo(atual: str | None = None) -> tuple[list[str], int | None]:
+    """
+    Prepara as opções do seletor de estilo.
+    Devolve (opções, índice a pré-selecionar).
+
+    - Sem estilo atual (cadastro): devolve a lista e None.
+    - Estilo conhecido, ignorando maiúsculas: pré-seleciona o da lista.
+    - Estilo fora da lista (cerveja antiga): acrescenta ao fim e o pré-seleciona.
+    """
+
+    opcoes = list(ESTILOS_CONHECIDOS)
+
+    if atual is None or atual.strip() == "":
+        return opcoes, None
+
+    atual = atual.strip()
+    opcoes_normalizadas = [opcao.casefold() for opcao in opcoes]
+
+    if atual.casefold() in opcoes_normalizadas:
+        return opcoes, opcoes_normalizadas.index(atual.casefold())
+
+    opcoes.append(atual)
+    return opcoes, len(opcoes) - 1
+
 def classificar_familia_estilo(estilo: str) -> str:
     """
     Recebe o texto do estilo (conforme digitado) e devolve
