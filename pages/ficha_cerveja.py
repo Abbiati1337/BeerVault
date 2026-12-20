@@ -237,11 +237,11 @@ with col_card:
         <div class="beer-card-stats">
             <div>
                 <div class="beer-stat-label">ABV</div>
-                <div class="beer-stat-valor">{cerveja.teor_alcoolico}%</div>
+                <div class="beer-stat-valor">{cerveja_service.formatar_abv(cerveja.teor_alcoolico)}</div>
             </div>
             <div>
                 <div class="beer-stat-label">IBU</div>
-                <div class="beer-stat-valor">{cerveja.ibu}</div>
+                <div class="beer-stat-valor">{cerveja_service.formatar_ibu(cerveja.ibu)}</div>
             </div>
             <div>
                 <div class="beer-stat-label">Recompraria</div>
