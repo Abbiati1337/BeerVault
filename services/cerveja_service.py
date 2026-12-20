@@ -144,3 +144,20 @@ def formatar_texto_exibicao(texto: str) -> str:
     para minúsculo (ex: "APA" vira "Apa", "let's hop" vira "Let's Hop").
     """
     return string.capwords(texto)
+
+
+SEM_INFORMACAO = "—"
+
+
+def formatar_abv(valor: float | None) -> str:
+    """Formata o teor alcoólico para exibição, ou um traço se não foi informado. """
+    if valor is None:
+        return SEM_INFORMACAO
+    return f"{valor:.1f}%"
+
+
+def formatar_ibu(valor: int | None) -> str:
+    """Formata o IBU para exibição, ou um traço se não for informado"""
+    if valor is None:
+        return SEM_INFORMACAO
+    return str(valor)
