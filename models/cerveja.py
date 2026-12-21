@@ -13,8 +13,8 @@ class Cerveja:
             cervejaria: str,
             estilo: str,
             pais:str | None = None,
-            teor_alcoolico: float = 0.0,
-            ibu:int = 0,
+            teor_alcoolico: float | None = None,
+            ibu:int | None = None,
             nota: float | None = None,
             observacoes: str = "",
             compraria_novamente: str = "Sempre"            

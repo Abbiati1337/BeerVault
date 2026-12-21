@@ -127,14 +127,18 @@ if st.session_state.get("modo_edicao", False):
         with coluna_teor_alcoolico_editado:
             teor_alcoolico_editado = st.number_input(
             "Teor alcoólico (%)",
-            value=float(cerveja.teor_alcoolico),
-            step=0.1
+            value=cerveja.teor_alcoolico,
+            min_value=0.0,
+            max_value=100.0,
+            step=0.1,
+            format="%.1f",
             )
 
         with coluna_ibu_editado:
             ibu_editado = st.number_input(
             "IBU",
-            value=int(cerveja.ibu),
+            value=cerveja.ibu,
+            min_value=0,
             step=1
             )
 
