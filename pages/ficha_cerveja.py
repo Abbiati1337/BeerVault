@@ -225,6 +225,7 @@ st.markdown("## 📋 Ficha da cerveja")
 
 familia = cerveja_service.classificar_familia_estilo(cerveja.estilo)
 classe_css = "beer-card-" + familia.lower().replace("/", "-").replace(" ", "-")
+classe_nota = "beer-card-nota" if cerveja.nota is not None else "beer-card-nota beer-card-nota-vazia"
 
 nome_formatado = cerveja_service.formatar_texto_exibicao(cerveja.nome)
 cervejaria_formatada = cerveja_service.formatar_texto_exibicao(cerveja.cervejaria)
@@ -234,7 +235,8 @@ col_esquerda, col_card, col_direita = st.columns([1, 3, 1])
 
 with col_card:
     st.markdown(f"""
-    <div class="beer-card {classe_css}">
+    <div class="beer-card beer-card-ficha {classe_css}">
+    <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
         <span class="beer-card-badge">{estilo_formatado}</span>
         <p class="beer-card-nome">{nome_formatado}</p>
         <p class="beer-card-cervejaria">{cervejaria_formatada} • {cerveja.pais}</p>
