@@ -3,9 +3,9 @@
 ![Testes](https://github.com/Abbiati1337/BeerVault/actions/workflows/tests.yml/badge.svg)
 
 
-Gerenciador de coleção de cervejas artesanais: registre cada cerveja que você provou, anote suas impressões e consulte tudo numa coleção visual.
+Gerenciador de coleção de cervejas: registre cada cerveja que você provou, anote suas impressões e consulte tudo numa coleção visual.
 
-> Projeto de estudo e portfólio em Python, aplicado a um hobby: cerveja artesanal.
+> Projeto de estudo e portfólio em Python, aplicado a um hobby: colecionar e avaliar cervejas.
 
 
 ## Funcionalidades
@@ -16,6 +16,7 @@ Gerenciador de coleção de cervejas artesanais: registre cada cerveja que você
 - Ficha detalhada com edição e exclusão (com confirmação)
 - Nota opcional de 0 a 10
 - Seletor de estilos com lista de estilos conhecidos, aceitando também estilos novos digitados
+- ABV e IBU opcionais: quando não informados, aparecem como traço (—) nos cards e na ficha
 
 
 ## Telas
@@ -78,7 +79,7 @@ A interface não contém regra de negócio nem SQL: as páginas chamam os servi�
 
 - **Classificação de estilo por palavra-chave, no início da palavra.** Estilos fora da lista oficial podem ser digitados livremente, então a família do card é inferida por palavras-chave. A busca exige que a palavra comece no início de uma palavra, para que "Japanese Lager" não seja confundida com IPA (por causa do "apa" dentro de "japanese"). O custo: palavras compostas, como "Doppelbock", precisam estar entre as palavras-chave. Um estilo não reconhecido cai em "Outros" (card neutro) em vez de receber uma classificação errada.
 - **Tabela de estilos com a família declarada e um teste de consistência** que garante que ela e a classificação por palavras-chave concordam.
-- **Nota opcional guardada como `NULL`, não como `0`.** Evita que uma cerveja sem avaliação distorça médias e rankings futuros.
+- **Campos opcionais (nota, ABV e IBU) guardados como `NULL`, não como `0`.** Evita que uma cerveja sem informação distorça médias e rankings futuros, e deixa a tela distinguir "não informado" (—) de um zero de verdade, como uma cerveja sem álcool.
 - **Validação única para cadastro e edição**, com uma função própria para cada fluxo (`validar_edicao` hoje reaproveita `validar_cadastro`), deixando espaço para regras diferentes no futuro sem duplicar código.
 - **Cor forte só onde há significado:** cards e ações. Fundo e campos de formulário ficam neutros.
 - **Type hints em todo o projeto** e testes automatizados na camada de serviço.
