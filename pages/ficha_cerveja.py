@@ -237,9 +237,9 @@ with col_card:
     st.markdown(f"""
     <div class="beer-card beer-card-ficha {classe_css}">
     <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
-        <span class="beer-card-badge">{estilo_formatado}</span>
-        <p class="beer-card-nome">{nome_formatado}</p>
-        <p class="beer-card-cervejaria">{cervejaria_formatada} • {cerveja.pais}</p>
+        <span class="beer-card-badge">{cerveja_service.escapar_html(estilo_formatado)}</span>
+        <p class="beer-card-nome">{cerveja_service.escapar_html(nome_formatado)}</p>
+        <p class="beer-card-cervejaria">{cerveja_service.escapar_html(cervejaria_formatada)} • {cerveja_service.escapar_html(cerveja.pais)}</p>
         <div class="beer-card-stats">
             <div>
                 <div class="beer-stat-label">ABV</div>
@@ -256,7 +256,7 @@ with col_card:
         </div>
         <div class="beer-card-observacoes">
             <div class="beer-card-observacoes-label">📝 Observações</div>
-            <div class="beer-card-observacoes-texto">{cerveja.observacoes}</div>
+            <div class="beer-card-observacoes-texto">{cerveja_service.escapar_html(cerveja.observacoes)}</div>
         </div>
     </div>
     """, unsafe_allow_html=True)

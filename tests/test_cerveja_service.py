@@ -117,3 +117,15 @@ def test_formatar_ibu(valor, esperado):
 )
 def test_formatar_nota(valor, esperado):
     assert cerveja_service.formatar_nota(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("Teste <b>negrito", "Teste &lt;b&gt;negrito"),
+        ("Malte & Lúpulo", "Malte &amp; Lúpulo"),
+        (None, ""),
+    ],
+)
+def test_escapar_html(texto, esperado):
+    assert cerveja_service.escapar_html(texto) == esperado

@@ -1,6 +1,7 @@
 import string  
 import re
 from models.cerveja import Cerveja
+import html
 
 
 # ============================
@@ -168,3 +169,8 @@ def formatar_nota(valor: float | None) -> str:
     if valor is None:
         return SEM_INFORMACAO
     return f"{valor:.1f}"
+
+
+def escapar_html(texto: str | None) -> str:
+    """Torna um texto seguro para inserir em HTML."""
+    return html.escape(texto or "")
