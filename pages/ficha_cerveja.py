@@ -208,9 +208,11 @@ if st.session_state.get("modo_edicao", False):
                     if "id_cerveja_selecionada" in st.session_state:
                         del st.session_state["id_cerveja_selecionada"]
 
-                st.session_state["modo_edicao"] = False
-                st.session_state["edicao_realizada"] = True
-                st.switch_page("pages/sua_colecao.py")             
+                    st.session_state["modo_edicao"] = False
+                    st.session_state["edicao_realizada"] = True
+                    st.switch_page("pages/sua_colecao.py")
+                else:
+                    st.error("Não foi possível salver. A cerveja pode ter sido excluída.")           
 
 
             else:
