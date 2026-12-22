@@ -109,3 +109,11 @@ def test_formatar_abv(valor, esperado):
 )
 def test_formatar_ibu(valor, esperado):
     assert cerveja_service.formatar_ibu(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    "valor, esperado",
+    [(8.5, "8.5"), (10.0, "10.0"), (0.0, "0.0"), (None, cerveja_service.SEM_INFORMACAO)],
+)
+def test_formatar_nota(valor, esperado):
+    assert cerveja_service.formatar_nota(valor) == esperado

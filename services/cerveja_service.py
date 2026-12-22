@@ -161,3 +161,10 @@ def formatar_ibu(valor: int | None) -> str:
     if valor is None:
         return SEM_INFORMACAO
     return str(valor)
+
+
+def formatar_nota(valor: float | None) -> str:
+    """Formata a nota para exibição, ou um traço se não for informada"""
+    if valor is None:
+        return SEM_INFORMACAO
+    return f"{valor:.1f}"
