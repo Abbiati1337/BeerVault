@@ -109,3 +109,37 @@ def test_formatar_abv(valor, esperado):
 )
 def test_formatar_ibu(valor, esperado):
     assert cerveja_service.formatar_ibu(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    "valor, esperado",
+    [(8.5, "8.5"), (10.0, "10.0"), (0.0, "0.0"), (None, cerveja_service.SEM_INFORMACAO)],
+)
+def test_formatar_nota(valor, esperado):
+    assert cerveja_service.formatar_nota(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("Teste <b>negrito", "Teste &lt;b&gt;negrito"),
+        ("Malte & Lúpulo", "Malte &amp; Lúpulo"),
+        (None, ""),
+    ],
+)
+def test_escapar_html(texto, esperado):
+    assert cerveja_service.escapar_html(texto) == esperado
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("Bélgica", "Bélgica"),
+        ("  Bélgica  ", "Bélgica"),
+        ("", None),
+        ("   ", None),
+        (None, None),
+    ],
+)
+def test_normalizar_pais(texto, esperado):
+    assert cerveja_service.normalizar_pais(texto) == esperado

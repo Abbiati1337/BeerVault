@@ -148,13 +148,14 @@ if cervejas:
                 familia = cerveja_service.classificar_familia_estilo(cerveja.estilo)
 
                 classe_css = "beer-card-" + familia.lower().replace("/", "-").replace(" ", "-")
-
+                classe_nota = "beer-card-nota" if cerveja.nota is not None else "beer-card-nota beer-card-nota-vazia"
                 
                 st.markdown(f"""
                 <div class="beer-card {classe_css}">
-                    <span class="beer-card-badge">{cerveja.estilo}</span>
-                    <p class="beer-card-nome">{cerveja_service.formatar_texto_exibicao(cerveja.nome)}</p>
-                    <p class="beer-card-cervejaria">{cerveja_service.formatar_texto_exibicao(cerveja.cervejaria)}</p>
+                <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
+                    <span class="beer-card-badge">{cerveja_service.escapar_html(cerveja.estilo)}</span>
+                    <p class="beer-card-nome">{cerveja_service.escapar_html(cerveja_service.formatar_texto_exibicao(cerveja.nome))}</p>
+                    <p class="beer-card-cervejaria">{cerveja_service.escapar_html(cerveja_service.formatar_texto_exibicao(cerveja.cervejaria))}</p>
                     <div class="beer-card-stats">
                         <div>
                             <div class="beer-stat-label">ABV</div>

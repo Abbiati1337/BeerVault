@@ -13,6 +13,7 @@
     margin-bottom: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     min-height: 160px;
+    position: relative;
 }
 
 .beer-card-badge {
@@ -79,6 +80,33 @@
     font-weight: 700;
     color: var(--cor-texto-escuro);
 }
+
+
+.beer-card-nota {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    text-align: center;
+}
+
+.beer-card-nota-valor {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--cor-texto-escuro);
+}
+
+.beer-card-nota-vazia { opacity: 0.35; }
+
+/* espaço reservado para a nota */
+.beer-card-badge { max-width: calc(100% - 64px); }
+.beer-card-nome,
+.beer-card-cervejaria { padding-right: 64px; }
+
+/* versão maior, na ficha */
+.beer-card-ficha .beer-card-nota-valor { font-size: 3rem; }
+.beer-card-ficha .beer-card-nome,
+.beer-card-ficha .beer-card-cervejaria { padding-right: 96px; }
 
 .beer-card-ipa { border-color: #C97B2E; }
 .beer-card-ipa .beer-card-badge { background-color: #C97B2E; }
