@@ -190,7 +190,7 @@ if st.session_state.get("modo_edicao", False):
                 nome=nome_editado or "",
                 cervejaria=cervejaria_editada or "",
                 estilo=(estilo_editado or "").strip(),
-                pais=pais_editado,
+                pais=cerveja_service.normalizar_pais(pais_editado),
                 teor_alcoolico=teor_alcoolico_editado,
                 ibu=ibu_editado,
                 nota=nota_editada,
@@ -232,6 +232,9 @@ classe_nota = "beer-card-nota" if cerveja.nota is not None else "beer-card-nota 
 nome_formatado = cerveja_service.formatar_texto_exibicao(cerveja.nome)
 cervejaria_formatada = cerveja_service.formatar_texto_exibicao(cerveja.cervejaria)
 estilo_formatado = cerveja_service.formatar_texto_exibicao(cerveja.estilo)
+linha_cervejaria = cervejaria_formatada
+if cerveja.pais:
+    linha_cervejaria += f" • {cerveja.pais}"
 
 col_esquerda, col_card, col_direita = st.columns([1, 3, 1])
 
@@ -241,7 +244,7 @@ with col_card:
     <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
         <span class="beer-card-badge">{cerveja_service.escapar_html(estilo_formatado)}</span>
         <p class="beer-card-nome">{cerveja_service.escapar_html(nome_formatado)}</p>
-        <p class="beer-card-cervejaria">{cerveja_service.escapar_html(cervejaria_formatada)} • {cerveja_service.escapar_html(cerveja.pais)}</p>
+        <p class="beer-card-cervejaria">{cerveja_service.escapar_html(linha_cervejaria)}</p>
         <div class="beer-card-stats">
             <div>
                 <div class="beer-stat-label">ABV</div>

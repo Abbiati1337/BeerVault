@@ -174,3 +174,8 @@ def formatar_nota(valor: float | None) -> str:
 def escapar_html(texto: str | None) -> str:
     """Torna um texto seguro para inserir em HTML."""
     return html.escape(texto or "")
+
+
+def normalizar_pais(texto: str | None) -> str | None:
+    """Remove espaços das pontas e devolve None se o país ficar vazio."""
+    return (texto or "").strip() or None

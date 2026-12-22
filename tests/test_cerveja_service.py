@@ -129,3 +129,17 @@ def test_formatar_nota(valor, esperado):
 )
 def test_escapar_html(texto, esperado):
     assert cerveja_service.escapar_html(texto) == esperado
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("Bélgica", "Bélgica"),
+        ("  Bélgica  ", "Bélgica"),
+        ("", None),
+        ("   ", None),
+        (None, None),
+    ],
+)
+def test_normalizar_pais(texto, esperado):
+    assert cerveja_service.normalizar_pais(texto) == esperado

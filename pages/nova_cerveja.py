@@ -137,7 +137,7 @@ with st.container(border=True):
                 nome=nome_cerveja,
                 cervejaria=nome_cervejaria,
                 estilo=(estilo or "").strip(),
-                pais=pais,
+                pais=cerveja_service.normalizar_pais(pais),
                 teor_alcoolico=teor_alcoolico,
                 ibu=ibu,
                 nota=nota,
@@ -148,12 +148,7 @@ with st.container(border=True):
             campos_faltando = cerveja_service.validar_cadastro(cerveja_candidata)
 
             if not campos_faltando:
-                pais_final = (cerveja_candidata.pais or "").strip()
-                if pais_final == "":
-                    pais_final = "Não Informado"
-
-                cerveja_candidata.pais = pais_final
-
+                
                 db.inserir_cerveja(cerveja_candidata)
             
                 st.session_state["cadastro_realizado"] = True
