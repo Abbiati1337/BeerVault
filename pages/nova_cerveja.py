@@ -31,13 +31,13 @@ db.criar_banco()
 
 st.title("🍺 BeerVault")
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
@@ -87,7 +87,7 @@ with st.container(border=True):
 
         with coluna_teor_alcoolico:
             teor_alcoolico = st.number_input(
-                "Teor alcóolico (%)?",
+                "Teor alcoólico (%)?",
                 value=None,
                 key="teor_alcoolico",
                 min_value=0.0,
@@ -117,7 +117,7 @@ with st.container(border=True):
                 step=0.5,
                 value=None,
                 format="%.1f"
-                )
+            )
 
         observacoes = st.text_area("Como gostaria de descrever a degustação de hoje?", key="observacoes", width=300)
 

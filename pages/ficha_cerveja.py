@@ -37,13 +37,13 @@ cervejas = db.listar_cervejas_objetos()
 
 st.title("🍺 BeerVault")
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
@@ -110,7 +110,7 @@ if st.session_state.get("modo_edicao", False):
                 "Estilo",
                 options=opcoes_estilo,
                 index=indice_estilo,
-                placeholder="Escolhe ou digite um estilo",
+                placeholder="Escolha ou digite um estilo",
                 accept_new_options=True,
             )
 
@@ -291,8 +291,3 @@ if st.session_state.get("modo_exclusao", False):
     if cancelar_exclusao:
         st.session_state["modo_exclusao"] = False
         st.rerun()
-
-    
-st.divider()
-
-st.caption("Versão 1.0.0")

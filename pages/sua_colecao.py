@@ -49,13 +49,13 @@ if st.session_state.get("exclusao_realizada", False):
     st.success("Cerveja excluída com sucesso!")
     st.session_state["exclusao_realizada"] = False
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
