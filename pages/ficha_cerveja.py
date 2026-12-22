@@ -37,13 +37,13 @@ cervejas = db.listar_cervejas_objetos()
 
 st.title("🍺 BeerVault")
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
@@ -110,7 +110,7 @@ if st.session_state.get("modo_edicao", False):
                 "Estilo",
                 options=opcoes_estilo,
                 index=indice_estilo,
-                placeholder="Escolhe ou digite um estilo",
+                placeholder="Escolha ou digite um estilo",
                 accept_new_options=True,
             )
 
@@ -127,14 +127,18 @@ if st.session_state.get("modo_edicao", False):
         with coluna_teor_alcoolico_editado:
             teor_alcoolico_editado = st.number_input(
             "Teor alcoólico (%)",
-            value=float(cerveja.teor_alcoolico),
-            step=0.1
+            value=cerveja.teor_alcoolico,
+            min_value=0.0,
+            max_value=100.0,
+            step=0.1,
+            format="%.1f",
             )
 
         with coluna_ibu_editado:
             ibu_editado = st.number_input(
             "IBU",
-            value=int(cerveja.ibu),
+            value=cerveja.ibu,
+            min_value=0,
             step=1
             )
 
@@ -237,11 +241,11 @@ with col_card:
         <div class="beer-card-stats">
             <div>
                 <div class="beer-stat-label">ABV</div>
-                <div class="beer-stat-valor">{cerveja.teor_alcoolico}%</div>
+                <div class="beer-stat-valor">{cerveja_service.formatar_abv(cerveja.teor_alcoolico)}</div>
             </div>
             <div>
                 <div class="beer-stat-label">IBU</div>
-                <div class="beer-stat-valor">{cerveja.ibu}</div>
+                <div class="beer-stat-valor">{cerveja_service.formatar_ibu(cerveja.ibu)}</div>
             </div>
             <div>
                 <div class="beer-stat-label">Recompraria</div>
@@ -287,8 +291,3 @@ if st.session_state.get("modo_exclusao", False):
     if cancelar_exclusao:
         st.session_state["modo_exclusao"] = False
         st.rerun()
-
-    
-st.divider()
-
-st.caption("Versão 1.0.0")

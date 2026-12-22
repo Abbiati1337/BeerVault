@@ -31,13 +31,13 @@ db.criar_banco()
 
 st.title("🍺 BeerVault")
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
@@ -86,14 +86,28 @@ with st.container(border=True):
         coluna_teor_alcoolico, coluna_pais = st.columns([1, 1])
 
         with coluna_teor_alcoolico:
-            teor_alcoolico = st.number_input("Teor alcóolico (%)?", key="teor_alcoolico", min_value=0.0, step=0.1, format="%.1f")
+            teor_alcoolico = st.number_input(
+                "Teor alcoólico (%)?",
+                value=None,
+                key="teor_alcoolico",
+                min_value=0.0,
+                max_value=100.0,
+                step=0.1,
+                format="%.1f"
+            )
         with coluna_pais:
             pais = st.text_input("País de origem?", key="pais")
 
         
         coluna_ibu, coluna_nota = st.columns([1 , 1])
         with coluna_ibu:
-            ibu = st.number_input("IBU?", key="ibu", min_value=0, step=1)
+            ibu = st.number_input(
+                "IBU?",
+                value=None,
+                key="ibu",
+                min_value=0,
+                step=1
+            )
         with coluna_nota:
             nota = st.number_input(
                 "Nota (0 a 10)",
@@ -103,7 +117,7 @@ with st.container(border=True):
                 step=0.5,
                 value=None,
                 format="%.1f"
-                )
+            )
 
         observacoes = st.text_area("Como gostaria de descrever a degustação de hoje?", key="observacoes", width=300)
 

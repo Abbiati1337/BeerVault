@@ -49,13 +49,13 @@ if st.session_state.get("exclusao_realizada", False):
     st.success("Cerveja excluída com sucesso!")
     st.session_state["exclusao_realizada"] = False
 
-st.caption("Gerenciador de Coleção de Cervejas Artesanais")
+st.caption("Gerenciador de Coleção de Cervejas")
 
 st.write(
     """
     Bem-vindo ao BeerVault!
 
-    Organize sua coleção e registre suas experiências com cervejas artesanais.
+    Organize sua coleção e registre suas experiências com cervejas.
     """
 )
 
@@ -158,11 +158,11 @@ if cervejas:
                     <div class="beer-card-stats">
                         <div>
                             <div class="beer-stat-label">ABV</div>
-                            <div class="beer-stat-valor">{cerveja.teor_alcoolico}%</div>
+                            <div class="beer-stat-valor">{cerveja_service.formatar_abv(cerveja.teor_alcoolico)}</div>
                         </div>
                         <div>
                             <div class="beer-stat-label">IBU</div>
-                            <div class="beer-stat-valor">{cerveja.ibu}</div>
+                            <div class="beer-stat-valor">{cerveja_service.formatar_ibu(cerveja.ibu)}</div>
                         </div>
                     </div>
                 </div>

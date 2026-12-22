@@ -84,9 +84,28 @@ def test_formatar_forca_o_resto_da_palavra_para_minusculo():
 # casos de borda
 # ============================
 
+
 def test_formatar_nao_deixa_letra_maiuscula_depois_de_apostrofo():
     assert cerveja_service.formatar_texto_exibicao("let's hop") == "Let's Hop"
 
 
 def test_classificar_japanese_lager_nao_vira_ipa():
     assert cerveja_service.classificar_familia_estilo("Japanese Lager") == "Lager"
+
+
+@pytest.mark.parametrize(
+    "valor, esperado",
+    [(6.0, "6.0%"), (4.5, "4.5%"), (0.0, "0.0%"), (None, "—")],
+    ids=["inteiro", "decimal", "zero_e_valor_real", "sem_informacao"],
+)
+def test_formatar_abv(valor, esperado):
+    assert cerveja_service.formatar_abv(valor) == esperado
+
+
+@pytest.mark.parametrize(
+    "valor, esperado",
+    [(23, "23"), (0, "0"), (None, "—")],
+    ids=["valor", "zero_e_valor_real", "sem_informacao"],
+)
+def test_formatar_ibu(valor, esperado):
+    assert cerveja_service.formatar_ibu(valor) == esperado
