@@ -1,0 +1,40 @@
+import pytest
+from database import connection as db
+from models.cerveja import Cerveja
+
+
+@pytest.fixture
+def banco_teste(tmp_path, monkeypatch):
+    monkeypatch.setattr(db, "DATABASE_NAME", str(tmp_path / "teste.db"))
+    db.criar_banco()
+
+
+def cerveja_exemplo() -> Cerveja:
+    return Cerveja(
+    id_cerveja=None, nome="Teste", cervejaria="Wals", estilo="Stout",
+    pais=None, teor_alcoolico=None, ibu=None, nota=0.0,
+    observacoes="", compraria_novamente="Sempre",
+    )
+
+
+def test_inserir_e_listar(banco_teste):
+    db.inserir_cerveja(cerveja_exemplo())
+    cervejas = db.listar_cervejas_objetos()
+    assert len(cervejas) == 1
+    assert cervejas[0].nome == "Teste"
+    assert cervejas[0].pais is None
+
+
+def test_excluir_cerveja(banco_teste):
+    db.inserir_cerveja(cerveja_exemplo())
+    cervejas = db.listar_cervejas_objetos()
+    id_inserido = cervejas[0].id
+    assert id_inserido is not None
+    
+    linhas_excluidas = db.excluir_cerveja(id_inserido)
+
+    assert linhas_excluidas == 1
+    assert len(db.listar_cervejas_objetos()) == 0
+
+
+
