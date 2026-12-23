@@ -1,4 +1,7 @@
+import sqlite3
+
 import pytest
+
 from database import connection as db
 from models.cerveja import Cerveja
 
@@ -35,6 +38,23 @@ def test_excluir_cerveja(banco_teste):
 
     assert linhas_excluidas == 1
     assert len(db.listar_cervejas_objetos()) == 0
+
+
+def test_fecha_conexao_quando_insercao_falha(banco_teste, monkeypatch):
+    conexao = db.conectar()
+    monkeypatch.setattr(db, "conectar", lambda: conexao)
+
+    cerveja = cerveja_exemplo()
+    cerveja.nome = None # type: ignore
+
+    with pytest.raises(sqlite3.IntegrityError):
+        db.inserir_cerveja(cerveja)
+
+    # conexão fechada não aceita mais comandos
+    with pytest.raises(sqlite3.ProgrammingError):
+        conexao.execute("SELECT 1")
+
+
 
 
 
