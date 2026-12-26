@@ -1,6 +1,5 @@
 import os
 import sqlite3
-import unicodedata
 from contextlib import closing
 
 from models.cerveja import Cerveja
@@ -112,15 +111,6 @@ def editar_cerveja(cerveja: Cerveja) -> int:
         conexao.commit()
 
         return linhas_alteradas
-
-
-def normalizar_texto(texto: str) -> str:
-
-    texto = unicodedata.normalize("NFKD", str(texto))
-
-    return "".join(
-        caractere for caractere in texto if not unicodedata.combining(caractere)
-    ).lower()
 
 
 def excluir_cerveja(id_cerveja: int) -> int:

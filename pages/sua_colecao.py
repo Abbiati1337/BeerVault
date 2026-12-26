@@ -7,6 +7,7 @@ import streamlit as st
 
 from components.card_cerveja import montar_card_html
 from database import connection as db
+from services import cerveja_service
 
 # ============================
 # CONFIGURAÇÃO DA PÁGINA
@@ -100,14 +101,14 @@ with col_pais:
 # ============================
 
 
-busca_normalizada = db.normalizar_texto(busca)
+busca_normalizada = cerveja_service.normalizar_texto(busca)
 
 def bate_busca(cerveja):
     return(
-        busca_normalizada in db.normalizar_texto(cerveja.nome)
-        or busca_normalizada in db.normalizar_texto(cerveja.cervejaria)
-        or busca_normalizada in db.normalizar_texto(cerveja.estilo)
-        or busca_normalizada in db.normalizar_texto(cerveja.pais or "")
+        busca_normalizada in cerveja_service.normalizar_texto(cerveja.nome)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.cervejaria)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.estilo)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.pais or "")
     )
 
 
