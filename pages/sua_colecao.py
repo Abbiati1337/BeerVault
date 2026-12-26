@@ -4,10 +4,9 @@
 # ============================
 
 import streamlit as st
+
 from database import connection as db
 from services import cerveja_service
-
-
 
 # ============================
 # CONFIGURAÇÃO DA PÁGINA
@@ -41,9 +40,16 @@ with open("assets/style.css") as arquivo_css:
 
 st.title("🍺 BeerVault")
 
+
+if st.session_state.get("cadastro_realizado", False):
+    st.success("🍺 Cerveja cadastrada com sucesso!")
+    st.session_state["cadastro_realizado"] = False
+
+
 if st.session_state.get("edicao_realizada", False):
     st.success("🍺 Cerveja atualizada com sucesso!")
     st.session_state["edicao_realizada"] = False
+
 
 if st.session_state.get("exclusao_realizada", False):
     st.success("Cerveja excluída com sucesso!")

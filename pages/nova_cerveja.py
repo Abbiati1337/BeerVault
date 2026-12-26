@@ -4,10 +4,10 @@
 # ============================
 
 import streamlit as st
+
 from database import connection as db
 from models.cerveja import Cerveja
 from services import cerveja_service
-
 
 # ============================
 # CONFIGURAÇÃO DA PÁGINA
@@ -152,6 +152,7 @@ with st.container(border=True):
                 db.inserir_cerveja(cerveja_candidata)
             
                 st.session_state["cadastro_realizado"] = True
+                st.switch_page("pages/sua_colecao.py")
                 st.rerun()
 
             else:

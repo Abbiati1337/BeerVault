@@ -5,7 +5,7 @@ st.set_page_config(page_title="BeerVault", page_icon="🍺", layout="centered")
 
 # 2. Definição das páginas apontando para os arquivos correspondentes
 nova_cerveja = st.Page("pages/nova_cerveja.py", title="✨ Novo Cadastro")
-sua_colecao = st.Page("pages/sua_colecao.py", title="📚 Sua Coleção")
+sua_colecao = st.Page("pages/sua_colecao.py", title="📚 Sua Coleção", default=True)
 ficha_cerveja = st.Page("pages/ficha_cerveja.py", title="📋 Ficha da Cerveja")
 
 # 3. Inicialização do menu de navegação nativo do Streamlit
