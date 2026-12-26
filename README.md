@@ -14,7 +14,8 @@ Gerenciador de coleção de cervejas: registre cada cerveja que você provou, an
 - Coleção em cards, coloridos por família de estilo (IPA, Lager, Escura, Trigo/Belga, Ácida e Outros)
 - Busca sem distinção de acentos ou maiúsculas, com filtros por estilo e país
 - Ficha detalhada com edição e exclusão (com confirmação)
-- Nota opcional de 0 a 10
+- Nota opcional de 0 a 10, em destaque nos cards e na ficha, como numa carta colecionável
+- O app abre na coleção e volta a ela após um novo cadastro
 - Seletor de estilos com lista de estilos conhecidos, aceitando também estilos novos digitados
 - ABV e IBU opcionais: quando não informados, aparecem como traço (—) nos cards e na ficha
 
@@ -65,7 +66,8 @@ pytest -v
 BeerVault/
 ├── main.py         # navegação entre as páginas
 ├── pages/          # interface (Streamlit)
-├── services/       # regras de negócio: validação, classificação de estilo
+├── components/     # partes de interface reutilizadas (card da cerveja)
+├── services/       # regras de negócio: validação, estilos e formatação
 ├── models/         # entidade Cerveja
 ├── database/       # acesso ao SQLite
 ├── assets/         # CSS e imagens
@@ -73,15 +75,17 @@ BeerVault/
 └── .streamlit/     # tema do Streamlit
 ```
 
-A interface não contém regra de negócio nem SQL: as páginas chamam os serviços, os serviços trabalham com o modelo, e só a camada `database` conversa com o banco. Isso permite testar as regras sem abrir a interface nem usar um banco real.
+As páginas cuidam da interface, as regras ficam em `services` e todo o SQL fica em `database`. O card é montado por um único componente, usado na coleção e na ficha. Isso permite testar as regras e o card sem abrir a interface, e o banco em um arquivo temporário.
 
 ## Decisões técnicas
 
 - **Classificação de estilo por palavra-chave, no início da palavra.** Estilos fora da lista oficial podem ser digitados livremente, então a família do card é inferida por palavras-chave. A busca exige que a palavra comece no início de uma palavra, para que "Japanese Lager" não seja confundida com IPA (por causa do "apa" dentro de "japanese"). O custo: palavras compostas, como "Doppelbock", precisam estar entre as palavras-chave. Um estilo não reconhecido cai em "Outros" (card neutro) em vez de receber uma classificação errada.
 - **Tabela de estilos com a família declarada e um teste de consistência** que garante que ela e a classificação por palavras-chave concordam.
-- **Campos opcionais (nota, ABV e IBU) guardados como `NULL`, não como `0`.** Evita que uma cerveja sem informação distorça médias e rankings futuros, e deixa a tela distinguir "não informado" (—) de um zero de verdade, como uma cerveja sem álcool.
+- **Campos opcionais (país, nota, ABV e IBU) guardados como `NULL` quando vazios, e não como `0` ou texto substituto.** Evita que uma cerveja sem informação distorça médias e rankings futuros, e deixa a tela distinguir "não informado" (—) de um zero de verdade, como uma cerveja sem álcool.
 - **Validação única para cadastro e edição**, com uma função própria para cada fluxo (`validar_edicao` hoje reaproveita `validar_cadastro`), deixando espaço para regras diferentes no futuro sem duplicar código.
 - **Cor forte só onde há significado:** cards e ações. Fundo e campos de formulário ficam neutros.
+- **Texto digitado é escapado antes de virar HTML**, para não ser interpretado como código.
+- **Conexões fechadas mesmo quando há erro**, com `contextlib.closing`.
 - **Type hints em todo o projeto** e testes automatizados na camada de serviço.
 
 ## Limitações conhecidas
@@ -91,9 +95,15 @@ A interface não contém regra de negócio nem SQL: as páginas chamam os servi�
 
 ## Próximos passos
 
-- Medalhas e conquistas
+- Ordenar e agrupar a coleção (por nota, estilo etc.)
+- Foto da cerveja no registro
+- Conquistas, como nos jogos (primeira cerveja, várias de um mesmo estilo etc.)
 - Quadro digital de tampinhas
 - Roteiro de degustação com harmonização
 - Preenchimento automático de dados da cerveja
 - Versão mobile
 - Apelidos de estilo, para normalizar o que for digitado
+
+## Licença
+
+Este projeto não tem licença de código aberto. Todos os direitos reservados.
