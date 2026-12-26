@@ -55,6 +55,16 @@ def test_fecha_conexao_quando_insercao_falha(banco_teste, monkeypatch):
         conexao.execute("SELECT 1")
 
 
+def test_editar_cerveja(banco_teste):
+    db.inserir_cerveja(cerveja_exemplo())
+    cerveja = db.listar_cervejas_objetos()[0]
+
+    cerveja.nome = "Nome editado"
+
+    linhas_alteradas = db.editar_cerveja(cerveja)
+
+    assert linhas_alteradas == 1
+    assert db.listar_cervejas_objetos()[0].nome == "Nome editado"
 
 
 
