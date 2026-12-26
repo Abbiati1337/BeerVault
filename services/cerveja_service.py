@@ -1,8 +1,8 @@
-import string  
-import re
-from models.cerveja import Cerveja
 import html
+import re
+import string
 
+from models.cerveja import Cerveja
 
 # ============================
 # REGRAS DE NEGÓCIO: CERVEJA
@@ -49,7 +49,7 @@ FAMILIAS_DE_ESTILO: dict[str, list[str]] = {
     "IPA": ["ipa", "pale ale", "apa", "dipa", "neipa"],
     "Lager": ["lager", "pilsen", "pils", "pilsner", "helles"],
     "Escura": ["stout", "porter", "bock", "doppelbock"],
-    "Trigo/Belga": ["witbier", "weiss", "belgian", "belga", "trigo", "dubbel", "tripel", "quadrupel"],
+    "Trigo/Belga": ["witbier", "weiss", "hefeweizen", "weizen", "belgian", "belga", "trigo", "dubbel", "tripel", "quadrupel"],
     "Acida": ["sour", "gose", "fruited", "frutada", "lambic"],
 }
 
@@ -76,7 +76,8 @@ FAMILIA_POR_ESTILO: dict[str, str] = {
     "Doppelbock": "Escura",
     # Trigo e belgas
     "Witbier": "Trigo/Belga",
-    "Weissbier (Hefeweizen)": "Trigo/Belga",
+    "Weissbier": "Trigo/Belga",
+    "Hefeweizen": "Trigo/Belga",
     "Belgian Blond Ale": "Trigo/Belga",
     "Belgian Dubbel": "Trigo/Belga",
     "Belgian Tripel": "Trigo/Belga",
