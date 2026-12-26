@@ -26,8 +26,6 @@ st.set_page_config(
 
 db.criar_banco()
 
-with open("assets/style.css") as arquivo_css:
-    st.markdown(f"<style>{arquivo_css.read()}</style>", unsafe_allow_html=True)
 
 cervejas = db.listar_cervejas_objetos()
 

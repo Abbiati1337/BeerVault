@@ -28,13 +28,6 @@ cervejas = db.listar_cervejas_objetos()
 
 
 # ============================
-# ESTILO VISUAL (paleta âmbar/cobre/dourado)
-# ============================
-
-with open("assets/style.css") as arquivo_css:
-    st.markdown(f"<style>{arquivo_css.read()}</style>", unsafe_allow_html=True)
-
-# ============================
 # PREPARAÇÃO DOS DADOS
 # ============================
 
