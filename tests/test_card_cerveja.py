@@ -1,6 +1,7 @@
 from components.card_cerveja import montar_card_html
 from models.cerveja import Cerveja
 
+
 def cerveja_exemplo() -> Cerveja:
     return Cerveja(
         id_cerveja=1, nome="<b>teste", cervejaria="wals", estilo="Stout",

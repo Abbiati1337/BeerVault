@@ -1,6 +1,7 @@
 from models.cerveja import Cerveja
 from services import cerveja_service
 
+
 def montar_card_html(cerveja: Cerveja, ficha: bool = False) -> str:
     """Monta o HTML do card, na versão da coleção ou da ficha."""
     familia = cerveja_service.classificar_familia_estilo(cerveja.estilo)

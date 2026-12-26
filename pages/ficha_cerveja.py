@@ -4,10 +4,11 @@
 # ============================
 
 import streamlit as st
-from database import connection as db
-from services import cerveja_service
-from models.cerveja import Cerveja
 
+from components.card_cerveja import montar_card_html
+from database import connection as db
+from models.cerveja import Cerveja
+from services import cerveja_service
 
 # ============================
 # CONFIGURAÇÃO DA PÁGINA
@@ -225,46 +226,10 @@ if st.session_state.get("modo_edicao", False):
 
 st.markdown("## 📋 Ficha da cerveja")
 
-familia = cerveja_service.classificar_familia_estilo(cerveja.estilo)
-classe_css = "beer-card-" + familia.lower().replace("/", "-").replace(" ", "-")
-classe_nota = "beer-card-nota" if cerveja.nota is not None else "beer-card-nota beer-card-nota-vazia"
-
-nome_formatado = cerveja_service.formatar_texto_exibicao(cerveja.nome)
-cervejaria_formatada = cerveja_service.formatar_texto_exibicao(cerveja.cervejaria)
-estilo_formatado = cerveja_service.formatar_texto_exibicao(cerveja.estilo)
-linha_cervejaria = cervejaria_formatada
-if cerveja.pais:
-    linha_cervejaria += f" • {cerveja.pais}"
-
 col_esquerda, col_card, col_direita = st.columns([1, 3, 1])
 
 with col_card:
-    st.markdown(f"""
-    <div class="beer-card beer-card-ficha {classe_css}">
-    <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
-        <span class="beer-card-badge">{cerveja_service.escapar_html(estilo_formatado)}</span>
-        <p class="beer-card-nome">{cerveja_service.escapar_html(nome_formatado)}</p>
-        <p class="beer-card-cervejaria">{cerveja_service.escapar_html(linha_cervejaria)}</p>
-        <div class="beer-card-stats">
-            <div>
-                <div class="beer-stat-label">ABV</div>
-                <div class="beer-stat-valor">{cerveja_service.formatar_abv(cerveja.teor_alcoolico)}</div>
-            </div>
-            <div>
-                <div class="beer-stat-label">IBU</div>
-                <div class="beer-stat-valor">{cerveja_service.formatar_ibu(cerveja.ibu)}</div>
-            </div>
-            <div>
-                <div class="beer-stat-label">Recompraria</div>
-                <div class="beer-stat-valor">{cerveja.compraria_novamente}</div>
-            </div>
-        </div>
-        <div class="beer-card-observacoes">
-            <div class="beer-card-observacoes-label">📝 Observações</div>
-            <div class="beer-card-observacoes-texto">{cerveja_service.escapar_html(cerveja.observacoes)}</div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(montar_card_html(cerveja, ficha=True), unsafe_allow_html=True)
 
     col_vazia, col_botao = st.columns([5, 1])
     with col_botao:
