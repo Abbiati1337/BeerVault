@@ -5,6 +5,7 @@
 
 import streamlit as st
 
+from components.card_cerveja import montar_card_html
 from database import connection as db
 from services import cerveja_service
 
@@ -26,13 +27,6 @@ db.criar_banco()
 
 cervejas = db.listar_cervejas_objetos()
 
-
-# ============================
-# ESTILO VISUAL (paleta âmbar/cobre/dourado)
-# ============================
-
-with open("assets/style.css") as arquivo_css:
-    st.markdown(f"<style>{arquivo_css.read()}</style>", unsafe_allow_html=True)
 
 # ============================
 # PREPARAÇÃO DOS DADOS
@@ -107,14 +101,14 @@ with col_pais:
 # ============================
 
 
-busca_normalizada = db.normalizar_texto(busca)
+busca_normalizada = cerveja_service.normalizar_texto(busca)
 
 def bate_busca(cerveja):
     return(
-        busca_normalizada in db.normalizar_texto(cerveja.nome)
-        or busca_normalizada in db.normalizar_texto(cerveja.cervejaria)
-        or busca_normalizada in db.normalizar_texto(cerveja.estilo)
-        or busca_normalizada in db.normalizar_texto(cerveja.pais or "")
+        busca_normalizada in cerveja_service.normalizar_texto(cerveja.nome)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.cervejaria)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.estilo)
+        or busca_normalizada in cerveja_service.normalizar_texto(cerveja.pais or "")
     )
 
 
@@ -151,33 +145,11 @@ if cervejas:
 
         for coluna, cerveja in zip(colunas, linha_de_cervejas):
             with coluna:
-                familia = cerveja_service.classificar_familia_estilo(cerveja.estilo)
-
-                classe_css = "beer-card-" + familia.lower().replace("/", "-").replace(" ", "-")
-                classe_nota = "beer-card-nota" if cerveja.nota is not None else "beer-card-nota beer-card-nota-vazia"
-                
-                st.markdown(f"""
-                <div class="beer-card {classe_css}">
-                <div class="{classe_nota}"><div class="beer-card-nota-valor">{cerveja_service.formatar_nota(cerveja.nota)}</div><div class="beer-stat-label">Nota</div></div>
-                    <span class="beer-card-badge">{cerveja_service.escapar_html(cerveja.estilo)}</span>
-                    <p class="beer-card-nome">{cerveja_service.escapar_html(cerveja_service.formatar_texto_exibicao(cerveja.nome))}</p>
-                    <p class="beer-card-cervejaria">{cerveja_service.escapar_html(cerveja_service.formatar_texto_exibicao(cerveja.cervejaria))}</p>
-                    <div class="beer-card-stats">
-                        <div>
-                            <div class="beer-stat-label">ABV</div>
-                            <div class="beer-stat-valor">{cerveja_service.formatar_abv(cerveja.teor_alcoolico)}</div>
-                        </div>
-                        <div>
-                            <div class="beer-stat-label">IBU</div>
-                            <div class="beer-stat-valor">{cerveja_service.formatar_ibu(cerveja.ibu)}</div>
-                        </div>
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown(montar_card_html(cerveja), unsafe_allow_html=True)
 
                 if st.button("Ver ficha", key=f"ver_{cerveja.id}", use_container_width=True):
                     st.session_state["id_cerveja_selecionada"] = cerveja.id
-                    st.switch_page ("pages/ficha_cerveja.py")
+                    st.switch_page("pages/ficha_cerveja.py")
 
     
 else:

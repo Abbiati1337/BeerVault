@@ -1,4 +1,5 @@
 import pytest
+
 from models.cerveja import Cerveja
 from services import cerveja_service
 
@@ -143,3 +144,7 @@ def test_escapar_html(texto, esperado):
 )
 def test_normalizar_pais(texto, esperado):
     assert cerveja_service.normalizar_pais(texto) == esperado
+
+
+def test_normalizar_texto_ignora_acentos_e_maiusculas():
+    assert cerveja_service.normalizar_texto("Wäls") == "wals"

@@ -41,9 +41,6 @@ st.write(
     """
 )
 
-with open("assets/style.css") as arquivo_css:
-    st.markdown(f"<style>{arquivo_css.read()}</style>", unsafe_allow_html=True)
-
 
 st.divider()
 

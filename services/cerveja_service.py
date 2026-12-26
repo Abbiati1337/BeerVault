@@ -1,6 +1,7 @@
 import html
 import re
 import string
+import unicodedata
 
 from models.cerveja import Cerveja
 
@@ -180,3 +181,12 @@ def escapar_html(texto: str | None) -> str:
 def normalizar_pais(texto: str | None) -> str | None:
     """Remove espaços das pontas e devolve None se o país ficar vazio."""
     return (texto or "").strip() or None
+
+
+def normalizar_texto(texto: str) -> str:
+
+    texto = unicodedata.normalize("NFKD", str(texto))
+
+    return "".join(
+        caractere for caractere in texto if not unicodedata.combining(caractere)
+    ).lower()
