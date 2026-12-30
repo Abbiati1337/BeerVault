@@ -23,11 +23,12 @@ def montar_card_html(cerveja: Cerveja, ficha: bool = False) -> str:
             '<div><div class="beer-stat-label">Recompraria</div>'
             f'<div class="beer-stat-valor">{cerveja.compraria_novamente}</div></div>'
         )
-        observacoes = (
-            '<div class="beer-card-observacoes">'
-            '<div class="beer-card-observacoes-label">📝 Observações</div>'
-            '<div class="beer-card-observacoes-texto">'
-            f"{cerveja_service.escapar_html(cerveja.observacoes)}</div></div>"
+        if cerveja.observacoes:
+            observacoes = (
+                '<div class="beer-card-observacoes">'
+                '<div class="beer-card-observacoes-label">📝 Observações</div>'
+                '<div class="beer-card-observacoes-texto">'
+                f"{cerveja_service.escapar_html(cerveja.observacoes)}</div></div>"
         )
 
     return (

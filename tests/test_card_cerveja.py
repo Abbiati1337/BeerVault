@@ -26,3 +26,10 @@ def test_card_da_ficha_mostra_detalhes():
     html = montar_card_html(cerveja_exemplo(), ficha=True)
     assert "Boa com chocolate" in html
     assert "Brasil" in html
+
+
+def test_card_da_ficha_sem_observacoes_esconde_o_bloco():
+    cerveja = cerveja_exemplo()
+    cerveja.observacoes = ""
+    html = montar_card_html(cerveja, ficha=True)
+    assert "Observações" not in html
