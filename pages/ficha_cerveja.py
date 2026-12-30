@@ -79,6 +79,7 @@ with col_voltar:
     if st.button("⬅️ Voltar", use_container_width=True):
         if "id_cerveja_selecionada" in st.session_state:
             del st.session_state["id_cerveja_selecionada"]
+        st.session_state["modo_edicao"] = False
         st.switch_page("pages/sua_colecao.py")
 
 

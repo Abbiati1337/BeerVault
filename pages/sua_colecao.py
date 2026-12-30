@@ -149,6 +149,8 @@ if cervejas:
 
                 if st.button("Ver ficha", key=f"ver_{cerveja.id}", use_container_width=True):
                     st.session_state["id_cerveja_selecionada"] = cerveja.id
+                    st.session_state["modo_edicao"] = False
+                    st.session_state["modo_exclusao"] = False
                     st.switch_page("pages/ficha_cerveja.py")
 
     
